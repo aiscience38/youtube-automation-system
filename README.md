@@ -7,12 +7,21 @@ back from the API.
 Built for [The Strategic Frontier](https://www.youtube.com/@TheStrategicFrontier), but nothing in
 it is channel-specific: point `SF_YT_KEYCHAIN` at another token and it publishes somewhere else.
 
-## Harness
+## What you must supply
 
-This repo ships scripts, not an agent. **Bring your own harness** — Codex, Claude Code,
-OpenCode, Cursor, or a plain shell. No subscription, API key or login is included or
-required by anything here; the only credentials the scripts touch are your YouTube OAuth
-token, which stays in your own Keychain.
+Nothing is bundled — no credentials, no agent, no model access. Bring all of it:
+
+| you provide | why | where it goes |
+|---|---|---|
+| **Your own harness** | this repo is scripts, not an agent. Codex, Claude Code, OpenCode, Cursor, or a plain shell | your machine |
+| **Your own model / LLM access** | the scripts make no model calls, but the pipeline that drives them does — your provider, your model, your key | your provider / `$*_API_KEY` in your own shell |
+| **Your own Google Cloud project** | YouTube Data API v3 must be enabled in *your* project, with *your* quota | console.cloud.google.com |
+| **Your own OAuth client + refresh token** | this repo ships no consent flow and no client id. A desktop-client refresh token must already exist in your Keychain | `strategic-frontier-youtube` / `oauth-token`, or `SF_YT_KEYCHAIN` / `SF_YT_ACCOUNT` |
+| **Your own channel authorization** | uploads land on whichever channel authorized that token — verify it before the first insert | `videos.list` read-back in `verify` |
+
+If any of those is missing the scripts stop with a message naming what is absent; they never
+fall back to a shared credential and never prompt for one. There is no subscription, API key,
+token or login anywhere in this repository.
 
 ## Why it exists
 
