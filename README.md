@@ -1,4 +1,4 @@
-# YouTube upload automation
+# YouTube Automation System
 
 Manifest-driven publishing for a YouTube channel: upload a selection of films and vertical
 Shorts as **unlisted**, fully packaged, and cross-linked — then prove each upload by reading it
