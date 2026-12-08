@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -76,7 +77,6 @@ def creds_from_keychain():
     """
     from google.oauth2.credentials import Credentials
     from google.auth.transport.requests import Request
-    import subprocess as _sp
 
     info = kc_get()
     if not info:
@@ -87,7 +87,7 @@ def creds_from_keychain():
     if not creds.valid:
         if creds.expired and creds.refresh_token:
             creds.refresh(Request())
-            _sp.run(["security", "add-generic-password", "-U", "-s", KEYCHAIN_SERVICE,
+            subprocess.run(["security", "add-generic-password", "-U", "-s", KEYCHAIN_SERVICE,
                      "-a", KEYCHAIN_ACCOUNT, "-w", creds.to_json()], check=False,
                     capture_output=True)
         else:
