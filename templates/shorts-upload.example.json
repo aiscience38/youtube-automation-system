@@ -1,0 +1,27 @@
+{
+ "film": "exports/film-master.mp4",
+ "film_url": "https://youtu.be/XXXXXXXXXXX",
+ "film_id": "XXXXXXXXXXX",
+ "privacy": "unlisted",
+ "count": 1,
+ "shorts": [
+  {
+   "id": "S1",
+   "file": "ready/01_slug.mp4",
+   "srt": "ready/01_slug.srt",
+   "duration_s": 31.2,
+   "title": "A title under 60 characters",
+   "alt_titles": [
+    "alternate one",
+    "alternate two",
+    "alternate three"
+   ],
+   "description": "One line of context that stands alone.\\n\\nA second paragraph with the detail.\\n\\nFull documentary: https://youtu.be/XXXXXXXXXXX\\n\\nARCHIVAL: source excerpt used for commentary and criticism.\\n\\nCORRECTIONS: reported allegations are labelled as reported.\\n\\n#Topic #Shorts",
+   "hashtags": [
+    "#Topic",
+    "#Shorts"
+   ],
+   "video_id": null
+  }
+ ]
+}

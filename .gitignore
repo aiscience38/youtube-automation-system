@@ -1,0 +1,11 @@
+.env
+.env.*
+*.token
+*token*.json
+client_secret*.json
+secrets/
+*.mp4
+*.wav
+__pycache__/
+.DS_Store
+._*
